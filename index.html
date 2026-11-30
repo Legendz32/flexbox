@@ -1,32 +1,271 @@
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sbout Me</title>
+    <title>Kanto PokéMart - Gen 1 Pokémon Shop</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        margin: 0;
+        background-color: #f4f6f9;
+        color: #222;
+      }
+
+      /* Header Banner */
+      header {
+        background: linear-gradient(135deg, #cc0000 0%, #990000 100%);
+        color: white;
+        text-align: center;
+        padding: 25px 15px;
+        border-bottom: 6px solid #222;
+      }
+
+      header h1 {
+        margin: 0;
+        font-size: 2.2rem;
+        letter-spacing: 1px;
+      }
+
+      header p {
+        margin: 8px 0 0;
+        font-size: 1rem;
+        color: #ffde00;
+      }
+
+      /* Filter Buttons */
+      .filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        padding: 20px;
+        background-color: #fff;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .filter-btn {
+        padding: 8px 16px;
+        border: 2px solid #222;
+        border-radius: 20px;
+        background-color: #f0f0f0;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      .filter-btn:hover,
+      .filter-btn.active {
+        background-color: #3b4cca;
+        color: #ffde00;
+        border-color: #3b4cca;
+      }
+
+      /* Main Layout: Store on Left, Cart on Right */
+      .main-container {
+        display: flex;
+        flex-wrap: wrap;
+        max-width: 1300px;
+        margin: 20px auto;
+        padding: 0 20px;
+        gap: 25px;
+      }
+
+      /* Rectangular Product Grid */
+      .product-grid {
+        flex: 3;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        gap: 20px;
+      }
+
+      /* Rectangular Item Box */
+      .pokemon-card {
+        background-color: white;
+        border: 2px solid #dcdcdc;
+        border-radius: 10px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06);
+        transition: transform 0.15s;
+      }
+
+      .pokemon-card:hover {
+        transform: translateY(-4px);
+        border-color: #3b4cca;
+      }
+
+      .pokemon-card img {
+        width: 110px;
+        height: 110px;
+        object-fit: contain;
+        margin: 0 auto 10px;
+      }
+
+      .pokemon-card h3 {
+        margin: 5px 0;
+        text-align: center;
+        font-size: 1.25rem;
+      }
+
+      .type-badge {
+        display: inline-block;
+        margin: 0 auto 10px;
+        padding: 3px 10px;
+        border-radius: 12px;
+        font-size: 0.8rem;
+        font-weight: bold;
+        color: white;
+        background-color: #555;
+      }
+
+      /* Type Colors */
+      .type-Fire { background-color: #f08030; }
+      .type-Water { background-color: #6890f0; }
+      .type-Grass { background-color: #78c850; }
+      .type-Electric { background-color: #f8d030; color: #222; }
+      .type-Psychic { background-color: #f85888; }
+      .type-Ghost { background-color: #705898; }
+      .type-Normal { background-color: #a8a878; }
+      .type-Dragon { background-color: #7038f8; }
+      .type-Fighting { background-color: #c03028; }
+      .type-Rock { background-color: #b8a038; }
+
+      .stats-list {
+        list-style: none;
+        padding: 8px;
+        margin: 8px 0;
+        background-color: #f8f9fa;
+        border-radius: 6px;
+        font-size: 0.85rem;
+      }
+
+      .stats-list li {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 3px;
+      }
+
+      .price-tag {
+        text-align: center;
+        font-size: 1.15rem;
+        font-weight: bold;
+        color: #2a75bb;
+        margin: 10px 0;
+      }
+
+      .add-btn {
+        width: 100%;
+        padding: 10px;
+        background-color: #ffde00;
+        color: #222;
+        border: 2px solid #222;
+        border-radius: 6px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .add-btn:hover {
+        background-color: #f5c700;
+      }
+
+      /* Shopping Cart Sidebar */
+      .cart-box {
+        flex: 1;
+        min-width: 280px;
+        background-color: white;
+        border: 2px solid #222;
+        border-radius: 10px;
+        padding: 20px;
+        height: fit-content;
+        position: sticky;
+        top: 20px;
+      }
+
+      .cart-box h2 {
+        margin-top: 0;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 10px;
+      }
+
+      #cart-items {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .cart-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 0.95rem;
+      }
+
+      .remove-btn {
+        background-color: #cc0000;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        padding: 4px 8px;
+        cursor: pointer;
+        font-size: 0.8rem;
+      }
+
+      .remove-btn:hover {
+        background-color: #990000;
+      }
+
+      .cart-total {
+        margin-top: 15px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        text-align: right;
+      }
+    </style>
   </head>
   <body>
-    <h1>Header Tag</h1>
-    <h2>Header</h2>
-    <h6>smallest header tag</h6>
-    <p>this is for paragraphs</p>
-    <button>Cliick Me!</button>
-    <ul>
-      <li>Gengar</li>
-      <li>Gengar</li>
-      <li>Gengar</li>
-    </ul>
-    <ol>
-      <li>Gengar</li>
-      <li>Gengar</li>
-      <li>Gengar</li>
-    </ol>
-    <img
-      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrIMmJGtOE8N-S59uEIwa8BPtRB0sSHeH3-k7nqC3zPA&s=10"
-      alt="Olivia Lu"
-    />
-    <a
-      href="https://www.google.com/search?sca_esv=2f9f07909ff77a7d&sxsrf=APpeQnvPhbp5HeYONOZbIRtrUjKadtLpPA:1792691070996&udm=2&fbs=ABfTbFVyMZGZf1hfvX9uKjN_-G8c4u0nXx4bEIpwm1lnNH832VstEKsVDqPorK0Gahnm2no1YAFtlsByIZaJlK7yr6gIShz8_nfnRyCFKBFanfbilXpMs-cznwqr4eRh15jLYnTekuGngrvd7aGxFZ_jG_NbB0xIU4q8G07gZ2QxAiRm0ELNkc1GrWM54pUJT8S9WE_xuFpwCR0jsacgLRy-XUk5cAVO3g&q=monkey&sa=X&ved=2ahUKEwiQ3unTls6XAxV3EFkFHQ4qGu0QtKgLegQIEBAB&biw=1097&bih=520&dpr=1.75&safe=active&ssui=on#sv=CAMSURoyKhBlLW9BTklGQl93YTh5ZEtNMg5vQU5JRkJfd2E4eWRLTToONVR2SWxUWmZwcmk4U00gBCoXCgFzEhBlLW9BTklGQl93YTh5ZEtNGAEwARgHINWk73RKCBACGAEgAigB"
-      >Link to Olivia
-    </a>
+    <header>
+      <h1>Kanto PokéMart</h1>
+      <p>Adopt Your Favorite Generation 1 Pokémon!</p>
+    </header>
+
+    <!-- Filter Buttons -->
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterPokemon('All', this)">All (20)</button>
+      <button class="filter-btn" onclick="filterPokemon('Fire', this)">Fire</button>
+      <button class="filter-btn" onclick="filterPokemon('Water', this)">Water</button>
+      <button class="filter-btn" onclick="filterPokemon('Grass', this)">Grass</button>
+      <button class="filter-btn" onclick="filterPokemon('Electric', this)">Electric</button>
+      <button class="filter-btn" onclick="filterPokemon('Psychic', this)">Psychic</button>
+      <button class="filter-btn" onclick="filterPokemon('Ghost', this)">Ghost</button>
+      <button class="filter-btn" onclick="filterPokemon('Normal', this)">Normal</button>
+      <button class="filter-btn" onclick="filterPokemon('Dragon', this)">Dragon</button>
+      <button class="filter-btn" onclick="filterPokemon('Fighting', this)">Fighting</button>
+      <button class="filter-btn" onclick="filterPokemon('Rock', this)">Rock</button>
+    </div>
+
+    <div class="main-container">
+      <!-- Product Cards Container -->
+      <div id="product-grid" class="product-grid"></div>
+
+      <!-- Shopping Cart -->
+      <div class="cart-box">
+        <h2>Your PokéBag</h2>
+        <ul id="cart-items">
+          <li>Your cart is empty.</li>
+        </ul>
+        <div class="cart-total">Total: $<span id="total-price">0</span></div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
   </body>
 </html>
